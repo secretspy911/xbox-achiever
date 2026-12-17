@@ -96,6 +96,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Games\FFResonance.cs" />
     <Compile Include="Games\FinalFantasyIX.cs" />
     <Compile Include="Games\HaloMCC.cs" />
     <Compile Include="XboxAchiever.cs" />

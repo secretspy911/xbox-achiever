@@ -12,7 +12,8 @@ namespace XboxAchiever.Core
 			FinalFantasyIXLevel99 = 1,
 			PhantasyStarOnline2 = 2,
 			SpeedRunners = 3,
-            HaloMCCWins = 4
+            HaloMCCWins = 4,
+			FFResonance = 5
         }
 
 		public delegate void LogEventHandler(string message);
@@ -23,7 +24,7 @@ namespace XboxAchiever.Core
 		private CancellationToken cancellationToken;
 
 		// TODO Make settings configurable by user
-		private const ScriptType scriptType = ScriptType.HaloMCCWins;
+		private const ScriptType scriptType = ScriptType.FFResonance;
 
 		public bool UseKeyLogger { get; set; }
 
@@ -49,6 +50,9 @@ namespace XboxAchiever.Core
 					break;
 				case ScriptType.HaloMCCWins:
                     game = new HaloMCC(cancellationToken);
+                    break;
+                case ScriptType.FFResonance:
+                    game = new FFResonance(cancellationToken);
                     break;
             }
 

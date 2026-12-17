@@ -21,8 +21,9 @@ namespace XboxAchiever.Core
 			B = 2,
 			X = 3,
 			Y = 4,
-			Start = 5
-		}
+			Start = 5,
+            Select = 6
+        }
 
 		public VirtualKeyCode AButtonKey = VirtualKeyCode.VK_F;
 		public VirtualKeyCode BButtonKey = VirtualKeyCode.VK_G;
@@ -33,7 +34,8 @@ namespace XboxAchiever.Core
 		public VirtualKeyCode DownButtonKey = VirtualKeyCode.VK_S;
 		public VirtualKeyCode LeftButtonKey = VirtualKeyCode.VK_A;
 		public VirtualKeyCode RightButtonKey = VirtualKeyCode.VK_D;
-		private const int InputDelay = 50; // The xbox games cannot take inputs too quickly.
+        public VirtualKeyCode SelectButtonKey = VirtualKeyCode.VK_V;
+        private const int InputDelay = 50; // The xbox games cannot take inputs too quickly.
 
 		private InputSimulator inputSimulator;
 
@@ -64,6 +66,9 @@ namespace XboxAchiever.Core
 					break;
 				case Button.Start:
 					keyCode = StartButtonKey;
+					break;
+				case Button.Select:
+					keyCode = SelectButtonKey;
 					break;
 				default:
 					throw new NotImplementedException();
